@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=400" />
+  <title>Tab Groups → Bookmarks</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ── Header ──────────────────────────────────────────────────────── -->
+  <header id="header">
+    <div class="header-content">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 5C3 3.89543 3.89543 3 5 3H9C10.1046 3 11 3.89543 11 5V9C11 10.1046 10.1046 11 9 11H5C3.89543 11 3 10.1046 3 9V5Z" fill="url(#g1)"/>
+          <path d="M13 5C13 3.89543 13.8954 3 15 3H19C20.1046 3 21 3.89543 21 5V9C21 10.1046 20.1046 11 19 11H15C13.8954 11 13 10.1046 13 9V5Z" fill="url(#g2)"/>
+          <path d="M3 15C3 13.8954 3.89543 13 5 13H9C10.1046 13 11 13.8954 11 15V19C11 20.1046 10.1046 21 9 21H5C3.89543 21 3 20.1046 3 19V15Z" fill="url(#g3)"/>
+          <path d="M14 17L17 14L20 17M17 14V21" stroke="url(#g4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g1" x1="3" y1="3" x2="11" y2="11"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="g2" x1="13" y1="3" x2="21" y2="11"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+            <linearGradient id="g3" x1="3" y1="13" x2="11" y2="21"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+            <linearGradient id="g4" x1="14" y1="14" x2="20" y2="21"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+          </defs>
+        </svg>
+        <h1>Tab Groups <span class="arrow">→</span> Bookmarks</h1>
+        <button id="settings-btn" class="settings-btn" title="Settings">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15">
+            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      </div>
+      <p class="subtitle">Save your tab groups as bookmark folders</p>
+    </div>
+  </header>
+
+  <!-- ── Main content ────────────────────────────────────────────────── -->
+  <main id="main">
+    <!-- Loading state -->
+    <div id="loading" class="state-card">
+      <div class="spinner"></div>
+      <p>Scanning tab groups…</p>
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty" class="state-card hidden">
+      <svg class="empty-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="36" height="28" rx="4" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M18 24H30M24 18V30" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p class="empty-title">No tab groups found</p>
+      <p class="empty-desc">Right-click a tab and choose <strong>"Add tab to group"</strong> to get started.</p>
+    </div>
+
+    <!-- Groups list -->
+    <div id="groups-container" class="hidden">
+      <div id="actions-bar">
+        <button id="save-all-btn" class="btn btn-primary">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M3 17a1 1 0 01-1-1V4a1 1 0 011-1h10.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V16a1 1 0 01-1 1H3zm2-3h10v-2H5v2zm0-4h10V8H5v2z"/></svg>
+          Save All Groups
+        </button>
+        <button id="refresh-btn" class="btn btn-ghost" title="Refresh">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"/></svg>
+        </button>
+      </div>
+      <ul id="groups-list"></ul>
+    </div>
+  </main>
+
+  <!-- ── Toast container ──────────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

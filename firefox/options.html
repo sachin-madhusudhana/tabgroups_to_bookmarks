@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=800" />
+  <title>Tab Groups → Bookmarks · Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M3 5C3 3.89543 3.89543 3 5 3H9C10.1046 3 11 3.89543 11 5V9C11 10.1046 10.1046 11 9 11H5C3.89543 11 3 10.1046 3 9V5Z" fill="url(#g1)"/>
+          <path d="M13 5C13 3.89543 13.8954 3 15 3H19C20.1046 3 21 3.89543 21 5V9C21 10.1046 20.1046 11 19 11H15C13.8954 11 13 10.1046 13 9V5Z" fill="url(#g2)"/>
+          <path d="M3 15C3 13.8954 3.89543 13 5 13H9C10.1046 13 11 13.8954 11 15V19C11 20.1046 10.1046 21 9 21H5C3.89543 21 3 20.1046 3 19V15Z" fill="url(#g3)"/>
+          <path d="M14 17L17 14L20 17M17 14V21" stroke="url(#g4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g1" x1="3" y1="3" x2="11" y2="11"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="g2" x1="13" y1="3" x2="21" y2="11"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+            <linearGradient id="g3" x1="3" y1="13" x2="11" y2="21"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+            <linearGradient id="g4" x1="14" y1="14" x2="20" y2="21"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">Tab Groups<br><span class="brand-arrow">→</span> Bookmarks</span>
+      </div>
+      <nav class="nav">
+        <a class="nav-item active" href="#autosave">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          Auto-Save
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ── Main content ── -->
+    <main class="content">
+
+      <!-- Auto-Save section -->
+      <section id="autosave" class="section">
+        <div class="section-header">
+          <h2>
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+            Auto-Save Schedule
+          </h2>
+          <p class="section-desc">Automatically save all your tab groups on a recurring schedule — even when you're not thinking about it.</p>
+        </div>
+
+        <!-- Enable toggle -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="toggle-autosave">Enable auto-save</label>
+            <span class="setting-hint">Saves all open tab groups at the chosen interval</span>
+          </div>
+          <label class="toggle" for="toggle-autosave">
+            <input type="checkbox" id="toggle-autosave" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Interval picker -->
+        <div class="setting-row" id="interval-row">
+          <div class="setting-info">
+            <label class="setting-label">Frequency</label>
+            <span class="setting-hint">How often tab groups are automatically saved</span>
+          </div>
+          <div class="interval-options">
+            <label class="interval-chip">
+              <input type="radio" name="interval" value="60" />
+              <span>Hourly</span>
+            </label>
+            <label class="interval-chip">
+              <input type="radio" name="interval" value="1440" />
+              <span>Daily</span>
+            </label>
+            <label class="interval-chip">
+              <input type="radio" name="interval" value="10080" />
+              <span>Weekly</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Last run info -->
+        <div class="setting-row" id="last-run-row">
+          <div class="setting-info">
+            <label class="setting-label">Last auto-save</label>
+            <span class="setting-hint" id="last-run-text">Never</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="run-now-btn">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+            Save now
+          </button>
+        </div>
+
+        <!-- Save button -->
+        <div class="save-row">
+          <button class="btn btn-primary" id="save-btn">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Save settings
+          </button>
+          <span class="save-status" id="save-status"></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

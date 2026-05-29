@@ -1,0 +1,26 @@
+# Dependency directories
+node_modules/
+
+# Built distribution packages (regenerate with ./build.sh)
+dist/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / secrets (never commit these)
+.env
+.env.*
+*.pem
+*.key
+firebase-config.local.js
+
+# Logs
+*.log
+npm-debug.log*
